@@ -3,35 +3,61 @@
 @tailwind utilities;
 
 :root {
-    background-color: black;
-    color: white;
-    display: flex;
-    justify-content: center;
+    --bg: #05070f;
+    --bg-elevated: #0b1020;
 }
-.content {
-    position: relative;
-    z-index: 5;
-    color: white;
-    top: 80%;
-    left: 50%;
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    margin: 0;
-    text-align: center;
+
+html {
+    scroll-behavior: smooth;
 }
-#banner {
-    position: absolute;
-    top: 0;
-    left: 0;
-    min-width: 100%;
-    min-height: 100%;
-    z-index: -1;
+
+body {
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(220, 38, 38, 0.12), transparent), radial-gradient(ellipse 60% 40% at 90% 10%, rgba(16, 185, 129, 0.08), transparent), var(--bg);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #fbbf24;
+    color: #05070f;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #fbbf24, #dc2626);
+    border-radius: 999px;
+}
+
+/* Reusable glass panel */
+.glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+}
+
+/* Decorative eyebrow label */
+.eyebrow {
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+/* --- Snow --- */
+.snowflakes {
+    pointer-events: none;
 }
 .snowflake {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.85);
     font-size: 1em;
-    font-family: Arial, sans-serif;
-    text-shadow: 0 0 5px #000;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.4));
 }
 
 .snowflake,
@@ -59,7 +85,7 @@
 .snowflake {
     position: fixed;
     top: -10%;
-    z-index: 9999;
+    z-index: 40;
     -webkit-user-select: none;
     user-select: none;
     cursor: default;
@@ -72,24 +98,18 @@
     animation-name: snowflakes-fall;
     animation-timing-function: linear;
 }
-.snowflake:nth-of-type(0) {
-    left: 1%;
-    animation-delay: 0s;
-}
-.snowflake:nth-of-type(0) .inner {
-    animation-delay: 0s;
-}
-.snowflake:first-of-type {
+.snowflake:nth-of-type(1) {
     left: 10%;
     animation-delay: 1s;
+    font-size: 0.7em;
 }
-.snowflake:first-of-type .inner,
-.snowflake:nth-of-type(8) .inner {
+.snowflake:nth-of-type(1) .inner {
     animation-delay: 1s;
 }
 .snowflake:nth-of-type(2) {
     left: 20%;
     animation-delay: 0.5s;
+    font-size: 1.2em;
 }
 .snowflake:nth-of-type(2) .inner,
 .snowflake:nth-of-type(6) .inner {
@@ -98,22 +118,25 @@
 .snowflake:nth-of-type(3) {
     left: 30%;
     animation-delay: 2s;
+    font-size: 0.8em;
 }
-.snowflake:nth-of-type(11) .inner,
-.snowflake:nth-of-type(3) .inner {
+.snowflake:nth-of-type(3) .inner,
+.snowflake:nth-of-type(11) .inner {
     animation-delay: 4s;
 }
 .snowflake:nth-of-type(4) {
     left: 40%;
     animation-delay: 2s;
+    font-size: 1em;
 }
-.snowflake:nth-of-type(10) .inner,
-.snowflake:nth-of-type(4) .inner {
+.snowflake:nth-of-type(4) .inner,
+.snowflake:nth-of-type(10) .inner {
     animation-delay: 2s;
 }
 .snowflake:nth-of-type(5) {
     left: 50%;
     animation-delay: 3s;
+    font-size: 1.4em;
 }
 .snowflake:nth-of-type(5) .inner {
     animation-delay: 8s;
@@ -121,10 +144,12 @@
 .snowflake:nth-of-type(6) {
     left: 60%;
     animation-delay: 2s;
+    font-size: 0.7em;
 }
 .snowflake:nth-of-type(7) {
     left: 70%;
     animation-delay: 1s;
+    font-size: 1.1em;
 }
 .snowflake:nth-of-type(7) .inner {
     animation-delay: 2.5s;
@@ -132,10 +157,15 @@
 .snowflake:nth-of-type(8) {
     left: 80%;
     animation-delay: 0s;
+    font-size: 0.9em;
+}
+.snowflake:nth-of-type(8) .inner {
+    animation-delay: 1s;
 }
 .snowflake:nth-of-type(9) {
     left: 90%;
     animation-delay: 1.5s;
+    font-size: 1.3em;
 }
 .snowflake:nth-of-type(9) .inner {
     animation-delay: 3s;
@@ -143,8 +173,10 @@
 .snowflake:nth-of-type(10) {
     left: 25%;
     animation-delay: 0s;
+    font-size: 0.6em;
 }
 .snowflake:nth-of-type(11) {
     left: 65%;
     animation-delay: 2.5s;
+    font-size: 1em;
 }

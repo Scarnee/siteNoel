@@ -9,18 +9,13 @@ export default async function Home() {
         ssr: false,
     });
     return (
-        <div className=" w-full flex flex-col gap-3 ">
+        <div className="w-full flex flex-col">
             <Banner />
             <APropos />
             <Gallerie />
-            <div id="localisation" className="flex justify-center self-center w-full h-full -z-40">
-                <Map />
-            </div>
+            <Map />
             <Contact />
             <div className="snowflakes" aria-hidden="true">
-                <div className="snowflake">
-                    <div className="inner">❅</div>
-                </div>
                 <div className="snowflake">
                     <div className="inner">❅</div>
                 </div>

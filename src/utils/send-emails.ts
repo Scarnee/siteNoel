@@ -1,17 +1,17 @@
 import { ContactFormData } from "@/components/Contact";
 
-export function sendEmails(data: ContactFormData) {
-    const apiEndpoint = "/api/email";
-
-    fetch(apiEndpoint, {
+export async function sendEmails(data: ContactFormData): Promise<string> {
+    const res = await fetch("/api/email", {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
-    })
-        .then((res) => res.json())
-        .then((response) => {
-            alert(response.message);
-        })
-        .catch((err) => {
-            alert(err);
-        });
+    });
+
+    const json = await res.json();
+
+    if (!res.ok) {
+        throw new Error(typeof json.error === "string" ? json.error : "Une erreur est survenue, veuillez réessayer.");
+    }
+
+    return json.message as string;
 }
